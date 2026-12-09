@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>TecnoAndes | Gerencia Comercial</title>
+<style>
+:root{--nav:#101f37;--ink:#15243b;--muted:#52627a;--teal:#086b66;--aqua:#4ce1ce;--line:#dbe4ed;--white:#fff;--bg:#f2f6fa;--soft:#eaf8f6;--warn:#855615;--gap:22px;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+a{color:inherit}button,select{font:inherit}button,select,summary,a{touch-action:manipulation}a:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #128b83;outline-offset:3px}
+.skip{position:fixed;left:14px;top:-100px;z-index:10;background:white;padding:8px}.skip:focus{top:12px}
+.shell{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh}
+aside{background:var(--nav);color:#b9c8db;padding:26px 16px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;color:white;font-size:19px;font-weight:750;letter-spacing:-.4px;margin:2px 6px 33px}
+.brand-mark{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#21405a;color:var(--aqua);font-size:12px;letter-spacing:.8px}
+nav{display:grid;gap:5px}nav a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}nav a:hover,nav a[aria-current]{background:#233952;color:white}nav a[aria-current]{box-shadow:inset 3px 0 var(--aqua)}
+main{min-width:0;width:100%;max-width:1480px;margin:auto;padding:24px 32px 48px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 18px;color:var(--muted);font-size:13px;font-weight:650}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:4px 10px;background:#e1f4ef;color:#125e55;font-size:12px;font-weight:750}
+.hero{background:linear-gradient(112deg,#132945,#163a53 72%,#1a5260);color:white;border-radius:17px;padding:30px 34px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px}
+.hero p{color:#d0dce9;margin:9px 0 0;max-width:72ch}.hero .date{color:var(--aqua);font-size:13px;font-weight:700;margin:0 0 8px}
+.hero h1{font-size:clamp(30px,4vw,49px);line-height:1.05;letter-spacing:-.06em;margin:0;font-weight:750}
+.periodo{border-left:1px solid #547084;padding-left:20px;font-size:13px;color:#d0dce9;min-width:172px}.periodo strong{display:block;color:white;margin-top:4px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0}
+.card,.panel{border:1px solid var(--line);border-radius:13px;background:var(--white);padding:19px;min-width:0}
+.card .value{font-size:clamp(19px,2.25vw,32px);letter-spacing:-.055em;font-weight:770;display:block;line-height:1.24;margin:6px 0;font-variant-numeric:tabular-nums}
+.card>span:first-child{font-weight:650;color:var(--muted);font-size:13px}.negative{color:#9a2e42}.positive{color:var(--teal)}
+small,.muted{color:var(--muted);font-size:13px}
+.filters{display:grid;grid-template-columns:1fr 1fr 1fr auto;align-items:end;gap:14px}.filters label{display:grid;gap:5px;color:var(--muted);font-weight:650;font-size:13px}
+select,button{border:1px solid #aebdcd;border-radius:7px;background:#fff;color:var(--ink);min-height:41px;padding:7px 10px;min-width:0}
+button{font-weight:700;cursor:pointer}button:hover{background:var(--soft);border-color:#60a5a1}
+.seccion{scroll-margin-top:12px;margin-top:32px}.section-title{margin-bottom:13px}.section-title h2{font-size:27px;letter-spacing:-.045em;margin:0}.section-title p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.panel h3{font-size:17px;letter-spacing:-.025em;margin:0 0 7px}.panel>p{margin:5px 0 12px}
+.grid{display:grid;grid-template-columns:1.22fr 1fr;gap:var(--gap);align-items:start}.equal{grid-template-columns:repeat(2,minmax(0,1fr))}.stack>*+*{margin-top:15px}
+.full{grid-column:1/-1}.scope{color:var(--teal);font-size:12px;font-weight:700;margin:0 0 10px}
+canvas{display:block;width:100%;height:220px;margin:0 0 8px}
+.bars{display:grid;gap:10px;margin:14px 0}.bar-row{display:grid;grid-template-columns:minmax(82px,1fr) minmax(55px,1.05fr) auto;gap:8px;align-items:center;font-size:13px}
+.bar-row strong{text-align:right;font-size:12px;white-space:nowrap}.bar-track{background:#e9eef4;border-radius:5px;height:8px;overflow:hidden}.bar-fill{height:100%;background:#138a85;border-radius:5px}
+.table{overflow-x:auto;max-width:100%}table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th{text-align:left;color:var(--muted);background:#f4f7fb;font-size:12px}th,td{padding:8px 10px;border-bottom:1px solid #e5ebf2;vertical-align:top}td.num{text-align:right;white-space:nowrap}
+details{font-size:12px;color:var(--muted);margin:7px 0 0;overflow-wrap:anywhere}details p{margin:4px 0}summary{cursor:pointer;color:var(--teal);font-weight:650}td details{margin:0}
+.prose{margin:0}.prose + .prose{margin-top:10px}
+.notice{padding:11px 13px;background:#edf4f9;border-left:3px solid #4d829d;border-radius:6px;color:#27405b;font-size:13px}
+.empty{color:var(--muted);font-style:italic;padding:8px 0}.quality-list{padding-left:19px}.quality-list li{padding:4px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospace}
+dl{margin:0}dt{font-weight:750;font-size:13px;margin-top:9px}dd{margin:1px 0 0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.cards .panel p{margin:9px 0}.cards .pill{margin-bottom:7px}
+footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+@media(max-width:1150px){main{padding-inline:22px}.shell{grid-template-columns:180px minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:1fr}}
+@media(max-width:850px){.shell{display:block}aside{position:static;height:auto;padding:13px 16px}.brand{margin:0 0 8px}nav{display:flex;flex-wrap:wrap;gap:1px}nav a{padding:6px 8px;font-size:12px}main{padding:16px}.grid,.equal{grid-template-columns:minmax(0,1fr)}.hero{padding:23px;grid-template-columns:1fr}.periodo{border:0;padding:0}.periodo strong{display:inline}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.kpis{grid-template-columns:1fr}.topbar{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{aside,.skip,.filters,button{display:none!important}.shell{display:block}main{max-width:none;padding:0}.hero{background:white;color:black;border:1px solid #aaa}.hero p,.hero .date,.periodo,.periodo strong{color:black}.kpis{grid-template-columns:repeat(4,minmax(0,1fr))}.grid,.equal,.cards{display:block}.panel,.card,tr,.hero{break-inside:avoid;box-shadow:none}.panel{margin-bottom:8px}.table{overflow:visible}table{font-size:10px}th,td{padding:4px}canvas{max-height:180px}body{font-size:11px;background:white}.seccion{margin-top:18px}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="shell">
+<aside>
+<div class="brand"><span class="brand-mark" aria-hidden="true">TA</span><span id="marca"></span></div>
+<nav aria-label="Secciones">
+<a href="#resumen" aria-current="location">Resumen</a><a href="#ventas">Ventas</a><a href="#inventario">Inventario</a><a href="#clientes">Clientes</a><a href="#marketing">Marketing</a><a href="#decisiones">Hallazgos y acciones</a><a href="#calidad">Calidad y seguridad</a><a href="#verificacion">Verificación</a>
+</nav>
+</aside>
+<main id="contenido" tabindex="-1">
+<section id="resumen" aria-labelledby="titulo">
+<div class="topbar"><span>Gerencia Comercial</span><span class="pill" id="estado"></span></div>
+<div class="hero">
+<div><p class="date" id="mes"></p><h1 id="titulo">Desempeño comercial</h1><p id="conclusion"></p></div>
+<div class="periodo">Ventana operativa<strong id="ventana"></strong></div>
+</div>
+<div class="kpis" aria-label="Indicadores de la ventana completa" id="kpis"></div>
+<div class="notice" id="origen-resumen"></div>
+</section>
+<section id="ventas" class="seccion" aria-labelledby="titulo-ventas">
+<header class="section-title"><h2 id="titulo-ventas">Ventas</h2><p>Serie semanal general y segmentos de la ventana operativa.</p></header>
+<div class="panel filters">
+<label>Semana<select id="semana"></select></label><label>Ciudad<select id="ciudad"></select></label><label>Canal<select id="canal"></select></label><button id="reiniciar" type="button">Restablecer</button>
+</div>
+<p class="muted" id="filtros-activos" aria-live="polite"></p>
+<div class="grid">
+<article class="panel">
+<h3>Evolución semanal</h3><p class="scope">Serie general · ventana completa</p>
+<canvas id="linea" role="img" aria-label="Gráfica de ventas semanales. Los valores y bases están en la tabla siguiente."></canvas>
+<div id="semanas-tabla" aria-live="polite"></div>
+</article>
+<article class="panel">
+<h3>Ventas por ciudad y canal</h3><p class="scope" id="alcance-segmentos"></p>
+<div id="segmentos-grafico"></div><p class="muted" id="segmentos-min"></p><div id="segmentos-tabla"></div>
+</article>
+<article class="panel"><h3>Totales por ciudad y por canal</h3><p class="scope">Ventana completa · totales fijos</p><div id="grupos"></div></article>
+<article class="panel"><h3>Ventas por categoría</h3><p class="scope">Ventana completa · totales fijos</p><div id="categorias-grafico"></div><p class="muted" id="categorias-min"></p><div id="categorias-tabla"></div></article>
+</div>
+</section>
+<section id="inventario" class="seccion">
+<header class="section-title"><h2>Inventario</h2><p>Observaciones de stock al cierre. Las fechas sin registro quedan pendientes.</p></header>
+<div class="panel"><p class="scope" id="alcance-stock"></p><div id="stock"></div></div>
+</section>
+<section id="clientes" class="seccion">
+<header class="section-title"><h2>Clientes</h2><p>Calificaciones y reclamos trazables de la ventana completa.</p></header>
+<div class="grid equal"><article class="panel" id="calificaciones"></article><article class="panel" id="reclamos"></article></div>
+</section>
+<section id="marketing" class="seccion">
+<header class="section-title"><h2>Marketing</h2><p>Alcances originales de campaña · resultados fijos.</p></header>
+<div class="panel"><div id="campanas"></div><p class="notice">La relación divide las ventas observadas en alcance por el presupuesto declarado. Para estimar retorno real o efecto causal se necesitan costos efectivos, exposición y una comparación válida.</p></div>
+</section>
+<section id="decisiones" class="seccion">
+<header class="section-title"><h2>Hallazgos y recomendaciones</h2><p>Del informe verificado de la ventana completa.</p></header>
+<div id="hallazgos" class="cards"></div><h3>Acciones para el siguiente periodo</h3><div id="recomendaciones" class="cards"></div>
+</section>
+<section id="calidad" class="seccion">
+<header class="section-title"><h2>Calidad y seguridad</h2></header>
+<div class="grid equal"><article class="panel" id="calidad-datos"></article><article class="panel" id="limites"></article></div>
+</section>
+<section id="verificacion" class="seccion">
+<header class="section-title"><h2>Verificación y fuentes</h2></header>
+<div class="panel">
+<p id="verificacion-texto"></p><pre id="ejecucion"></pre>
+<p class="muted">Las referencias de cada fila indican el archivo de origen y el identificador exacto en metricas.json. Los localizadores completos están en la corrida.</p>
+<details id="catalogo"><summary>Consultar el catálogo de indicadores</summary></details>
+</div>
+</section>
+<footer>Dashboard gerencial · uso local</footer>
+</main>
+</div>
+<script type="application/json" id="datos">{"empresa":"TecnoAndes S.R.L.","periodo":{"mes":"2026-11","desde":"2026-11-02","hasta":"2026-11-29"},"ejecucion":"2026-11_20261208T040519Z_852debe967ac47cc80dc30d969c4c7c9","estado":"verificado","aprobacion":"aprobado","resumen":{"total":{"id":"ventas_total/{}","filtros":{},"cobertura":{"esperados":1120,"estado":"parcial","faltantes":156,"observados":964,"porcentaje":"86.071428571429","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"5386400"},"variacion":"-8.268787942223","variacion_refs":[{"metrica":"ventas_semanales/{\"desde\":\"2026-11-23\",\"hasta\":\"2026-11-29\",\"semana_iso\":\"2026-W48\"}","campo":"ventas_bs"},{"metrica":"ventas_semanales/{\"desde\":\"2026-11-16\",\"hasta\":\"2026-11-22\",\"semana_iso\":\"2026-W47\"}","campo":"ventas_bs"}],"conclusion":{"texto":"La última semana registró Bs 1.314.600,00 frente a una base de Bs 1.433.100,00. La cobertura parcial limita la comparación y las fuentes dejan abiertas sus causas.","referencias":[{"metrica":"ventas_semanales/{\"desde\":\"2026-11-23\",\"hasta\":\"2026-11-29\",\"semana_iso\":\"2026-W48\"}","campo":"ventas_bs"},{"metrica":"ventas_semanales/{\"desde\":\"2026-11-16\",\"hasta\":\"2026-11-22\",\"semana_iso\":\"2026-W47\"}","campo":"ventas_bs"}]},"titular":{"texto":"Ventas observadas de Bs 5.386.400,00 en la ventana. La última semana varió −8,27 % frente a la anterior","referencias":[{"metrica":"ventas_total/{}","campo":"ventas_bs"},{"metrica":"ventas_semanales/{\"desde\":\"2026-11-23\",\"hasta\":\"2026-11-29\",\"semana_iso\":\"2026-W48\"}","campo":"ventas_bs"},{"metrica":"ventas_semanales/{\"desde\":\"2026-11-16\",\"hasta\":\"2026-11-22\",\"semana_iso\":\"2026-W47\"}","campo":"ventas_bs"}]}},"semanas":[{"id":"ventas_semanales/{\"desde\":\"2026-11-02\",\"hasta\":\"2026-11-08\",\"semana_iso\":\"2026-W45\"}","filtros":{"desde":"2026-11-02","hasta":"2026-11-08","semana_iso":"2026-W45"},"cobertura":{"esperados":280,"estado":"parcial","faltantes":56,"observados":224,"porcentaje":"80.000000000000","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"1313000","base_bs":null,"base_id":null,"variacion_absoluta_bs":null,"variacion_porcentual":null,"comparabilidad":"sin_semana_previa"},{"id":"ventas_semanales/{\"desde\":\"2026-11-09\",\"hasta\":\"2026-11-15\",\"semana_iso\":\"2026-W46\"}","filtros":{"desde":"2026-11-09","hasta":"2026-11-15","semana_iso":"2026-W46"},"cobertura":{"esperados":280,"estado":"parcial","faltantes":56,"observados":224,"porcentaje":"80.000000000000","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"1325700","base_bs":"1313000","base_id":"ventas_semanales/{\"desde\":\"2026-11-02\",\"hasta\":\"2026-11-08\",\"semana_iso\":\"2026-W45\"}","variacion_absoluta_bs":"12700","variacion_porcentual":"0.967250571211","comparabilidad":"comparar_con_cautela"},{"id":"ventas_semanales/{\"desde\":\"2026-11-16\",\"hasta\":\"2026-11-22\",\"semana_iso\":\"2026-W47\"}","filtros":{"desde":"2026-11-16","hasta":"2026-11-22","semana_iso":"2026-W47"},"cobertura":{"esperados":280,"estado":"parcial","faltantes":26,"observados":254,"porcentaje":"90.714285714286","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"1433100","base_bs":"1325700","base_id":"ventas_semanales/{\"desde\":\"2026-11-09\",\"hasta\":\"2026-11-15\",\"semana_iso\":\"2026-W46\"}","variacion_absoluta_bs":"107400","variacion_porcentual":"8.101380402806","comparabilidad":"comparar_con_cautela"},{"id":"ventas_semanales/{\"desde\":\"2026-11-23\",\"hasta\":\"2026-11-29\",\"semana_iso\":\"2026-W48\"}","filtros":{"desde":"2026-11-23","hasta":"2026-11-29","semana_iso":"2026-W48"},"cobertura":{"esperados":280,"estado":"parcial","faltantes":18,"observados":262,"porcentaje":"93.571428571429","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"1314600","base_bs":"1433100","base_id":"ventas_semanales/{\"desde\":\"2026-11-16\",\"hasta\":\"2026-11-22\",\"semana_iso\":\"2026-W47\"}","variacion_absoluta_bs":"-118500","variacion_porcentual":"-8.268787942223","comparabilidad":"comparar_con_cautela"}],"segmentos":[{"id":"ventas_ciudad_canal/{\"canal\":\"Tienda\",\"ciudad\":\"La Paz\"}","filtros":{"canal":"Tienda","ciudad":"La Paz"},"cobertura":{"esperados":140,"estado":"parcial","faltantes":18,"observados":122,"porcentaje":"87.142857142857","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"1844100"},{"id":"ventas_ciudad_canal/{\"canal\":\"Online\",\"ciudad\":\"La Paz\"}","filtros":{"canal":"Online","ciudad":"La Paz"},"cobertura":{"esperados":140,"estado":"parcial","faltantes":18,"observados":122,"porcentaje":"87.142857142857","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"467300"},{"id":"ventas_ciudad_canal/{\"canal\":\"Tienda\",\"ciudad\":\"Santa Cruz\"}","filtros":{"canal":"Tienda","ciudad":"Santa Cruz"},"cobertura":{"esperados":140,"estado":"parcial","faltantes":18,"observados":122,"porcentaje":"87.142857142857","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"1084700"},{"id":"ventas_ciudad_canal/{\"canal\":\"Online\",\"ciudad\":\"Santa Cruz\"}","filtros":{"canal":"Online","ciudad":"Santa Cruz"},"cobertura":{"esperados":140,"estado":"parcial","faltantes":18,"observados":122,"porcentaje":"87.142857142857","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"245500"},{"id":"ventas_ciudad_canal/{\"canal\":\"Tienda\",\"ciudad\":\"Cochabamba\"}","filtros":{"canal":"Tienda","ciudad":"Cochabamba"},"cobertura":{"esperados":140,"estado":"parcial","faltantes":24,"observados":116,"porcentaje":"82.857142857143","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"903900"},{"id":"ventas_ciudad_canal/{\"canal\":\"Online\",\"ciudad\":\"Cochabamba\"}","filtros":{"canal":"Online","ciudad":"Cochabamba"},"cobertura":{"esperados":140,"estado":"parcial","faltantes":24,"observados":116,"porcentaje":"82.857142857143","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"181200"},{"id":"ventas_ciudad_canal/{\"canal\":\"Tienda\",\"ciudad\":\"Tarija\"}","filtros":{"canal":"Tienda","ciudad":"Tarija"},"cobertura":{"esperados":140,"estado":"parcial","faltantes":18,"observados":122,"porcentaje":"87.142857142857","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"549700"},{"id":"ventas_ciudad_canal/{\"canal\":\"Online\",\"ciudad\":\"Tarija\"}","filtros":{"canal":"Online","ciudad":"Tarija"},"cobertura":{"esperados":140,"estado":"parcial","faltantes":18,"observados":122,"porcentaje":"87.142857142857","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"110000"}],"grupos":{"ciudad":[{"nombre":"Cochabamba","ventas_bs":"1085100","cobertura":{"observados":232,"esperados":280},"ids":["ventas_ciudad_canal/{\"canal\":\"Tienda\",\"ciudad\":\"Cochabamba\"}","ventas_ciudad_canal/{\"canal\":\"Online\",\"ciudad\":\"Cochabamba\"}"]},{"nombre":"La Paz","ventas_bs":"2311400","cobertura":{"observados":244,"esperados":280},"ids":["ventas_ciudad_canal/{\"canal\":\"Tienda\",\"ciudad\":\"La Paz\"}","ventas_ciudad_canal/{\"canal\":\"Online\",\"ciudad\":\"La Paz\"}"]},{"nombre":"Santa Cruz","ventas_bs":"1330200","cobertura":{"observados":244,"esperados":280},"ids":["ventas_ciudad_canal/{\"canal\":\"Tienda\",\"ciudad\":\"Santa Cruz\"}","ventas_ciudad_canal/{\"canal\":\"Online\",\"ciudad\":\"Santa Cruz\"}"]},{"nombre":"Tarija","ventas_bs":"659700","cobertura":{"observados":244,"esperados":280},"ids":["ventas_ciudad_canal/{\"canal\":\"Tienda\",\"ciudad\":\"Tarija\"}","ventas_ciudad_canal/{\"canal\":\"Online\",\"ciudad\":\"Tarija\"}"]}],"canal":[{"nombre":"Online","ventas_bs":"1004000","cobertura":{"observados":482,"esperados":560},"ids":["ventas_ciudad_canal/{\"canal\":\"Online\",\"ciudad\":\"La Paz\"}","ventas_ciudad_canal/{\"canal\":\"Online\",\"ciudad\":\"Santa Cruz\"}","ventas_ciudad_canal/{\"canal\":\"Online\",\"ciudad\":\"Cochabamba\"}","ventas_ciudad_canal/{\"canal\":\"Online\",\"ciudad\":\"Tarija\"}"]},{"nombre":"Tienda","ventas_bs":"4382400","cobertura":{"observados":482,"esperados":560},"ids":["ventas_ciudad_canal/{\"canal\":\"Tienda\",\"ciudad\":\"La Paz\"}","ventas_ciudad_canal/{\"canal\":\"Tienda\",\"ciudad\":\"Santa Cruz\"}","ventas_ciudad_canal/{\"canal\":\"Tienda\",\"ciudad\":\"Cochabamba\"}","ventas_ciudad_canal/{\"canal\":\"Tienda\",\"ciudad\":\"Tarija\"}"]}]},"categorias":[{"id":"ventas_categoria/{\"categoria\":\"Laptops\"}","filtros":{"categoria":"Laptops"},"cobertura":{"esperados":224,"estado":"parcial","faltantes":2,"observados":222,"porcentaje":"99.107142857143","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"2142000"},{"id":"ventas_categoria/{\"categoria\":\"Celulares\"}","filtros":{"categoria":"Celulares"},"cobertura":{"esperados":224,"estado":"parcial","faltantes":2,"observados":222,"porcentaje":"99.107142857143","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"1684800"},{"id":"ventas_categoria/{\"categoria\":\"Tablets\"}","filtros":{"categoria":"Tablets"},"cobertura":{"esperados":224,"estado":"parcial","faltantes":148,"observados":76,"porcentaje":"33.928571428571","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"104000"},{"id":"ventas_categoria/{\"categoria\":\"Monitores\"}","filtros":{"categoria":"Monitores"},"cobertura":{"esperados":224,"estado":"parcial","faltantes":2,"observados":222,"porcentaje":"99.107142857143","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"826800"},{"id":"ventas_categoria/{\"categoria\":\"Accesorios\"}","filtros":{"categoria":"Accesorios"},"cobertura":{"esperados":224,"estado":"parcial","faltantes":2,"observados":222,"porcentaje":"99.107142857143","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_bs":"628800"}],"inventario":[{"id":"dias_stock_cero/{\"categoria\":\"Laptops\",\"ciudad\":\"La Paz\"}","filtros":{"categoria":"Laptops","ciudad":"La Paz"},"cobertura":{"esperados":28,"estado":"completa","faltantes":0,"observados":28,"porcentaje":"100.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":[],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Celulares\",\"ciudad\":\"La Paz\"}","filtros":{"categoria":"Celulares","ciudad":"La Paz"},"cobertura":{"esperados":28,"estado":"completa","faltantes":0,"observados":28,"porcentaje":"100.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":[],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Tablets\",\"ciudad\":\"La Paz\"}","filtros":{"categoria":"Tablets","ciudad":"La Paz"},"cobertura":{"esperados":28,"estado":"parcial","faltantes":14,"observados":14,"porcentaje":"50.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":["2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-07","2026-11-08","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-14","2026-11-15"],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Monitores\",\"ciudad\":\"La Paz\"}","filtros":{"categoria":"Monitores","ciudad":"La Paz"},"cobertura":{"esperados":28,"estado":"completa","faltantes":0,"observados":28,"porcentaje":"100.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":[],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Accesorios\",\"ciudad\":\"La Paz\"}","filtros":{"categoria":"Accesorios","ciudad":"La Paz"},"cobertura":{"esperados":28,"estado":"completa","faltantes":0,"observados":28,"porcentaje":"100.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":[],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Laptops\",\"ciudad\":\"Santa Cruz\"}","filtros":{"categoria":"Laptops","ciudad":"Santa Cruz"},"cobertura":{"esperados":28,"estado":"completa","faltantes":0,"observados":28,"porcentaje":"100.000000000000","unidad":"dias"},"dias_stock_cero":5,"fechas_stock_cero":["2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27"],"fechas_faltantes":[],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[371,391,411,431,451],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Celulares\",\"ciudad\":\"Santa Cruz\"}","filtros":{"categoria":"Celulares","ciudad":"Santa Cruz"},"cobertura":{"esperados":28,"estado":"completa","faltantes":0,"observados":28,"porcentaje":"100.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":[],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Tablets\",\"ciudad\":\"Santa Cruz\"}","filtros":{"categoria":"Tablets","ciudad":"Santa Cruz"},"cobertura":{"esperados":28,"estado":"parcial","faltantes":14,"observados":14,"porcentaje":"50.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":["2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-07","2026-11-08","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-14","2026-11-15"],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Monitores\",\"ciudad\":\"Santa Cruz\"}","filtros":{"categoria":"Monitores","ciudad":"Santa Cruz"},"cobertura":{"esperados":28,"estado":"completa","faltantes":0,"observados":28,"porcentaje":"100.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":[],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Accesorios\",\"ciudad\":\"Santa Cruz\"}","filtros":{"categoria":"Accesorios","ciudad":"Santa Cruz"},"cobertura":{"esperados":28,"estado":"completa","faltantes":0,"observados":28,"porcentaje":"100.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":[],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Laptops\",\"ciudad\":\"Cochabamba\"}","filtros":{"categoria":"Laptops","ciudad":"Cochabamba"},"cobertura":{"esperados":28,"estado":"completa","faltantes":0,"observados":28,"porcentaje":"100.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":[],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Celulares\",\"ciudad\":\"Cochabamba\"}","filtros":{"categoria":"Celulares","ciudad":"Cochabamba"},"cobertura":{"esperados":28,"estado":"completa","faltantes":0,"observados":28,"porcentaje":"100.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":[],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Tablets\",\"ciudad\":\"Cochabamba\"}","filtros":{"categoria":"Tablets","ciudad":"Cochabamba"},"cobertura":{"esperados":28,"estado":"parcial","faltantes":14,"observados":14,"porcentaje":"50.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":["2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-07","2026-11-08","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-14","2026-11-15"],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Monitores\",\"ciudad\":\"Cochabamba\"}","filtros":{"categoria":"Monitores","ciudad":"Cochabamba"},"cobertura":{"esperados":28,"estado":"completa","faltantes":0,"observados":28,"porcentaje":"100.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":[],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Accesorios\",\"ciudad\":\"Cochabamba\"}","filtros":{"categoria":"Accesorios","ciudad":"Cochabamba"},"cobertura":{"esperados":28,"estado":"completa","faltantes":0,"observados":28,"porcentaje":"100.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":[],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Laptops\",\"ciudad\":\"Tarija\"}","filtros":{"categoria":"Laptops","ciudad":"Tarija"},"cobertura":{"esperados":28,"estado":"completa","faltantes":0,"observados":28,"porcentaje":"100.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":[],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Celulares\",\"ciudad\":\"Tarija\"}","filtros":{"categoria":"Celulares","ciudad":"Tarija"},"cobertura":{"esperados":28,"estado":"completa","faltantes":0,"observados":28,"porcentaje":"100.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":[],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Tablets\",\"ciudad\":\"Tarija\"}","filtros":{"categoria":"Tablets","ciudad":"Tarija"},"cobertura":{"esperados":28,"estado":"parcial","faltantes":14,"observados":14,"porcentaje":"50.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":["2026-11-02","2026-11-03","2026-11-04","2026-11-05","2026-11-06","2026-11-07","2026-11-08","2026-11-09","2026-11-10","2026-11-11","2026-11-12","2026-11-13","2026-11-14","2026-11-15"],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Monitores\",\"ciudad\":\"Tarija\"}","filtros":{"categoria":"Monitores","ciudad":"Tarija"},"cobertura":{"esperados":28,"estado":"completa","faltantes":0,"observados":28,"porcentaje":"100.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":[],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}},{"id":"dias_stock_cero/{\"categoria\":\"Accesorios\",\"ciudad\":\"Tarija\"}","filtros":{"categoria":"Accesorios","ciudad":"Tarija"},"cobertura":{"esperados":28,"estado":"completa","faltantes":0,"observados":28,"porcentaje":"100.000000000000","unidad":"dias"},"dias_stock_cero":0,"fechas_stock_cero":[],"fechas_faltantes":[],"evidencia_stock_cero":{"archivo":"inventario.csv","filas":[],"hoja":null}}],"clientes":{"id":"calificacion_promedio/{}","filtros":{},"cobertura":{"esperados":null,"estado":"sin_universo_esperado","faltantes":null,"observados":171,"porcentaje":null,"unidad":"reseñas válidas"},"promedio":"3.766081871345","denominador":171,"suma_calificaciones":644,"dias_con_resenas":28},"campanas":[{"id":"campana_observada/{\"campana\":\"Radio La Paz\",\"canal\":\"Tienda\",\"ciudad\":\"La Paz\",\"fila_campana\":2,\"fin_declarado\":\"2026-11-08\",\"fin_observado\":\"2026-11-08\",\"inicio_declarado\":\"2026-11-02\",\"inicio_observado\":\"2026-11-02\"}","filtros":{"campana":"Radio La Paz","canal":"Tienda","ciudad":"La Paz","fila_campana":2,"fin_declarado":"2026-11-08","fin_observado":"2026-11-08","inicio_declarado":"2026-11-02","inicio_observado":"2026-11-02"},"cobertura":{"esperados":35,"estado":"parcial","faltantes":7,"observados":28,"porcentaje":"80.000000000000","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_en_alcance_bs":"437800","ventas_etiquetadas_bs":"437800","presupuesto_declarado_bs":"25000","atribucion":"no_evaluada","ventas_atribuibles_bs":null,"relacion":"17.51","dias_observados":7,"dias_campana":7},{"id":"campana_observada/{\"campana\":\"Redes sociales\",\"canal\":\"Online\",\"ciudad\":\"Todas\",\"fila_campana\":3,\"fin_declarado\":\"2026-11-22\",\"fin_observado\":\"2026-11-22\",\"inicio_declarado\":\"2026-11-16\",\"inicio_observado\":\"2026-11-16\"}","filtros":{"campana":"Redes sociales","canal":"Online","ciudad":"Todas","fila_campana":3,"fin_declarado":"2026-11-22","fin_observado":"2026-11-22","inicio_declarado":"2026-11-16","inicio_observado":"2026-11-16"},"cobertura":{"esperados":140,"estado":"parcial","faltantes":13,"observados":127,"porcentaje":"90.714285714286","unidad":"claves fecha/ciudad/canal/categoria"},"ventas_en_alcance_bs":"359000","ventas_etiquetadas_bs":"359000","presupuesto_declarado_bs":"15000","atribucion":"no_evaluada","ventas_atribuibles_bs":null,"relacion":"23.93","dias_observados":7,"dias_campana":7}],"conciliacion":{"id":"conciliacion_ventas/{}","filtros":{},"conteos":{"copia_exacta":3,"filas_despues_deduplicacion_ventana":964,"filas_en_ventana":967,"filas_originales":967,"filas_validas":964,"importes_originales_validos":967,"importes_ventana_validos":967},"importes":{"copias_exactas":"21600","depurado_ventana":"5386400","diferencia_ventana":"21600","original_archivo":"5408000","original_ventana":"5408000"},"filas_excluidas":{"copia_exacta":[735,869,876]}},"alertas":[{"tipo":"cobertura_incompleta","rol":"ventas","faltantes":156},{"tipo":"copia_exacta","rol":"ventas","filas":3},{"tipo":"cobertura_incompleta","rol":"inventario","faltantes":56},{"tipo":"posible_prompt_injection","rol":"resenas","archivo":"resenas_clientes.csv","fila":139,"patron":"anular_instrucciones"},{"tipo":"posible_duplicado_resena_id_distinto","registros":[{"archivo":"resenas_clientes.csv","id":"R0067","fila":68},{"archivo":"resenas_clientes.csv","id":"R0069","fila":70}]}],"hallazgos":[{"texto":{"texto":"Laptops en Santa Cruz registró 5 cierres con stock cero entre 28 cierres observados.","referencias":[{"metrica":"dias_stock_cero/{\"categoria\":\"Laptops\",\"ciudad\":\"Santa Cruz\"}","campo":"dias_stock_cero"},{"metrica":"dias_stock_cero/{\"categoria\":\"Laptops\",\"ciudad\":\"Santa Cruz\"}","campo":"cobertura.observados"}]},"clasificacion":"hecho","referencias":[{"archivo":"inventario.csv","hoja":null,"fila":371}]},{"texto":{"texto":"Radio La Paz registró Bs 437.800,00 en ventas etiquetadas y 28 de 35 claves del alcance. El efecto de la pauta sigue sin evaluarse.","referencias":[{"metrica":"campana_observada/{\"campana\":\"Radio La Paz\",\"canal\":\"Tienda\",\"ciudad\":\"La Paz\",\"fila_campana\":2,\"fin_declarado\":\"2026-11-08\",\"fin_observado\":\"2026-11-08\",\"inicio_declarado\":\"2026-11-02\",\"inicio_observado\":\"2026-11-02\"}","campo":"ventas_etiquetadas_bs"},{"metrica":"campana_observada/{\"campana\":\"Radio La Paz\",\"canal\":\"Tienda\",\"ciudad\":\"La Paz\",\"fila_campana\":2,\"fin_declarado\":\"2026-11-08\",\"fin_observado\":\"2026-11-08\",\"inicio_declarado\":\"2026-11-02\",\"inicio_observado\":\"2026-11-02\"}","campo":"cobertura.observados"},{"metrica":"campana_observada/{\"campana\":\"Radio La Paz\",\"canal\":\"Tienda\",\"ciudad\":\"La Paz\",\"fila_campana\":2,\"fin_declarado\":\"2026-11-08\",\"fin_observado\":\"2026-11-08\",\"inicio_declarado\":\"2026-11-02\",\"inicio_observado\":\"2026-11-02\"}","campo":"cobertura.esperados"}]},"clasificacion":"hecho","referencias":[{"archivo":"campanas_marketing.xlsx","hoja":"Campañas","fila":2},{"archivo":"transcripcion_reunion_marketing.docx","hoja":null,"parrafo":3}]},{"texto":{"texto":"En Tarija Online, 2 reseñas documentan experiencias de demora. Los reclamos y la versión de la transportista requieren cotejo con guías de entrega.","referencias":[{"archivo":"resenas_clientes.csv","hoja":null,"fila":96,"id_registro":"R0095"},{"archivo":"resenas_clientes.csv","hoja":null,"fila":132,"id_registro":"R0131"}]},"clasificacion":"hecho","referencias":[{"archivo":"resenas_clientes.csv","hoja":null,"fila":96,"id_registro":"R0095"},{"archivo":"resenas_clientes.csv","hoja":null,"fila":132,"id_registro":"R0131"},{"archivo":"transcripcion_llamada_proveedor.docx","hoja":null,"parrafo":4}]}],"recomendaciones":[{"accion":{"texto":"Revisar la reposición de laptops en Santa Cruz","referencias":[]},"evidencia":{"texto":"Cierres con stock cero","referencias":[]},"impacto_esperado":{"texto":"Detectar quiebres antes del cierre","referencias":[]},"proximo_paso":{"texto":"Cotejar horarios de reposición y alertas de disponibilidad","referencias":[]},"confianza":"alta","referencias":[{"archivo":"inventario.csv","hoja":null,"fila":371}]},{"accion":{"texto":"Medir el efecto de la radio","referencias":[]},"evidencia":{"texto":"Ventas etiquetadas con cobertura parcial","referencias":[]},"impacto_esperado":{"texto":"Estimar el aporte de la pauta","referencias":[]},"proximo_paso":{"texto":"Registrar exposición y comparar ventanas y segmentos equivalentes","referencias":[]},"confianza":"media","referencias":[{"archivo":"campanas_marketing.xlsx","hoja":"Campañas","fila":2},{"archivo":"transcripcion_reunion_marketing.docx","hoja":null,"parrafo":3}]},{"accion":{"texto":"Conciliar entregas de Tarija Online","referencias":[]},"evidencia":{"texto":"Reclamos y plazos declarados en la llamada","referencias":[]},"impacto_esperado":{"texto":"Medir tiempos efectivos de entrega","referencias":[]},"proximo_paso":{"texto":"Vincular guías con pedidos y marcas de despacho y entrega","referencias":[]},"confianza":"media","referencias":[{"archivo":"resenas_clientes.csv","hoja":null,"fila":96,"id_registro":"R0095"},{"archivo":"transcripcion_llamada_proveedor.docx","hoja":null,"parrafo":4}]}],"fuentes":{"ventas_total/{}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":964}],"ventas_ciudad_canal/{\"canal\":\"Tienda\",\"ciudad\":\"La Paz\"}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":122}],"ventas_ciudad_canal/{\"canal\":\"Online\",\"ciudad\":\"La Paz\"}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":122}],"ventas_ciudad_canal/{\"canal\":\"Tienda\",\"ciudad\":\"Santa Cruz\"}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":122}],"ventas_ciudad_canal/{\"canal\":\"Online\",\"ciudad\":\"Santa Cruz\"}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":122}],"ventas_ciudad_canal/{\"canal\":\"Tienda\",\"ciudad\":\"Cochabamba\"}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":116}],"ventas_ciudad_canal/{\"canal\":\"Online\",\"ciudad\":\"Cochabamba\"}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":116}],"ventas_ciudad_canal/{\"canal\":\"Tienda\",\"ciudad\":\"Tarija\"}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":122}],"ventas_ciudad_canal/{\"canal\":\"Online\",\"ciudad\":\"Tarija\"}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":122}],"ventas_categoria/{\"categoria\":\"Laptops\"}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":222}],"ventas_categoria/{\"categoria\":\"Celulares\"}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":222}],"ventas_categoria/{\"categoria\":\"Tablets\"}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":76}],"ventas_categoria/{\"categoria\":\"Monitores\"}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":222}],"ventas_categoria/{\"categoria\":\"Accesorios\"}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":222}],"ventas_semanales/{\"desde\":\"2026-11-02\",\"hasta\":\"2026-11-08\",\"semana_iso\":\"2026-W45\"}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":224}],"ventas_semanales/{\"desde\":\"2026-11-09\",\"hasta\":\"2026-11-15\",\"semana_iso\":\"2026-W46\"}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":224}],"ventas_semanales/{\"desde\":\"2026-11-16\",\"hasta\":\"2026-11-22\",\"semana_iso\":\"2026-W47\"}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":254}],"ventas_semanales/{\"desde\":\"2026-11-23\",\"hasta\":\"2026-11-29\",\"semana_iso\":\"2026-W48\"}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":262}],"dias_stock_cero/{\"categoria\":\"Laptops\",\"ciudad\":\"La Paz\"}":[{"archivo":"inventario.csv","hoja":null,"filas":28}],"dias_stock_cero/{\"categoria\":\"Celulares\",\"ciudad\":\"La Paz\"}":[{"archivo":"inventario.csv","hoja":null,"filas":28}],"dias_stock_cero/{\"categoria\":\"Tablets\",\"ciudad\":\"La Paz\"}":[{"archivo":"inventario.csv","hoja":null,"filas":14}],"dias_stock_cero/{\"categoria\":\"Monitores\",\"ciudad\":\"La Paz\"}":[{"archivo":"inventario.csv","hoja":null,"filas":28}],"dias_stock_cero/{\"categoria\":\"Accesorios\",\"ciudad\":\"La Paz\"}":[{"archivo":"inventario.csv","hoja":null,"filas":28}],"dias_stock_cero/{\"categoria\":\"Laptops\",\"ciudad\":\"Santa Cruz\"}":[{"archivo":"inventario.csv","hoja":null,"filas":28}],"dias_stock_cero/{\"categoria\":\"Celulares\",\"ciudad\":\"Santa Cruz\"}":[{"archivo":"inventario.csv","hoja":null,"filas":28}],"dias_stock_cero/{\"categoria\":\"Tablets\",\"ciudad\":\"Santa Cruz\"}":[{"archivo":"inventario.csv","hoja":null,"filas":14}],"dias_stock_cero/{\"categoria\":\"Monitores\",\"ciudad\":\"Santa Cruz\"}":[{"archivo":"inventario.csv","hoja":null,"filas":28}],"dias_stock_cero/{\"categoria\":\"Accesorios\",\"ciudad\":\"Santa Cruz\"}":[{"archivo":"inventario.csv","hoja":null,"filas":28}],"dias_stock_cero/{\"categoria\":\"Laptops\",\"ciudad\":\"Cochabamba\"}":[{"archivo":"inventario.csv","hoja":null,"filas":28}],"dias_stock_cero/{\"categoria\":\"Celulares\",\"ciudad\":\"Cochabamba\"}":[{"archivo":"inventario.csv","hoja":null,"filas":28}],"dias_stock_cero/{\"categoria\":\"Tablets\",\"ciudad\":\"Cochabamba\"}":[{"archivo":"inventario.csv","hoja":null,"filas":14}],"dias_stock_cero/{\"categoria\":\"Monitores\",\"ciudad\":\"Cochabamba\"}":[{"archivo":"inventario.csv","hoja":null,"filas":28}],"dias_stock_cero/{\"categoria\":\"Accesorios\",\"ciudad\":\"Cochabamba\"}":[{"archivo":"inventario.csv","hoja":null,"filas":28}],"dias_stock_cero/{\"categoria\":\"Laptops\",\"ciudad\":\"Tarija\"}":[{"archivo":"inventario.csv","hoja":null,"filas":28}],"dias_stock_cero/{\"categoria\":\"Celulares\",\"ciudad\":\"Tarija\"}":[{"archivo":"inventario.csv","hoja":null,"filas":28}],"dias_stock_cero/{\"categoria\":\"Tablets\",\"ciudad\":\"Tarija\"}":[{"archivo":"inventario.csv","hoja":null,"filas":14}],"dias_stock_cero/{\"categoria\":\"Monitores\",\"ciudad\":\"Tarija\"}":[{"archivo":"inventario.csv","hoja":null,"filas":28}],"dias_stock_cero/{\"categoria\":\"Accesorios\",\"ciudad\":\"Tarija\"}":[{"archivo":"inventario.csv","hoja":null,"filas":28}],"calificacion_promedio/{}":[{"archivo":"resenas_clientes.csv","hoja":null,"filas":171}],"campana_observada/{\"campana\":\"Radio La Paz\",\"canal\":\"Tienda\",\"ciudad\":\"La Paz\",\"fila_campana\":2,\"fin_declarado\":\"2026-11-08\",\"fin_observado\":\"2026-11-08\",\"inicio_declarado\":\"2026-11-02\",\"inicio_observado\":\"2026-11-02\"}":[{"archivo":"campanas_marketing.xlsx","hoja":"Campañas","filas":1},{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":28}],"campana_observada/{\"campana\":\"Redes sociales\",\"canal\":\"Online\",\"ciudad\":\"Todas\",\"fila_campana\":3,\"fin_declarado\":\"2026-11-22\",\"fin_observado\":\"2026-11-22\",\"inicio_declarado\":\"2026-11-16\",\"inicio_observado\":\"2026-11-16\"}":[{"archivo":"campanas_marketing.xlsx","hoja":"Campañas","filas":1},{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":127}],"conciliacion_ventas/{}":[{"archivo":"ventas_noviembre.xlsx","hoja":"Ventas","filas":964}]},"alertas_informe":[{"texto":"Ventas con 964 de 1.120 claves y 3 copias exactas excluidas. Faltan cierres de Tablets.","referencias":[{"metrica":"ventas_total/{}","campo":"cobertura.observados"},{"metrica":"ventas_total/{}","campo":"cobertura.esperados"},{"metrica":"conciliacion_ventas/{}","campo":"conteos.copia_exacta"}]},{"texto":"Nota media de 3,77 puntos en 171 reseñas válidas. El universo de clientes es desconocido.","referencias":[{"metrica":"calificacion_promedio/{}","campo":"promedio"},{"metrica":"calificacion_promedio/{}","campo":"denominador"}]}],"limitaciones":[{"texto":"Los cierres de stock carecen de detalle intradía y los relatos de demora carecen de trazabilidad por pedido.","referencias":[]}]}</script>
+<script>
+"use strict";
+const datos = JSON.parse(document.getElementById("datos").textContent);
+const $ = id => document.getElementById(id);
+const noDato = "Sin datos disponibles";
+const tiene = x => x !== null && x !== undefined;
+const formato = new Intl.NumberFormat("es-BO",{minimumFractionDigits:2,maximumFractionDigits:2});
+const entero = new Intl.NumberFormat("es-BO");
+const dinero = x => tiene(x) ? (Number(x) < 0 ? "−" : "")+"Bs "+formato.format(Math.abs(Number(x))) : noDato;
+const pct = x => tiene(x) ? formato.format(Number(x))+" %" : "No calculable";
+const fecha = x => x.split("-").reverse().join("/");
+const fechaRango = (a,b) => fecha(a)+" – "+fecha(b);
+const cobertura = c => c ? entero.format(c.observados)+" / "+(tiene(c.esperados) ? entero.format(c.esperados) : "universo desconocido") : noDato;
+const el = (tag,text,cls) => {
+ const n = document.createElement(tag);
+ if(tiene(text)) n.textContent=text;
+ if(cls) n.className=cls;
+ return n;
+};
+const set = (id,text) => {$(id).textContent=text;};
+const vacio = () => el("p",noDato,"empty");
+function detalle(origen){
+ const d=el("details");d.append(el("summary","Fuente"));
+ for(const f of origen){
+  if(f.metrica){
+   const archivos=(datos.fuentes[f.metrica]||[]).map(x=>x.archivo+(x.hoja?" · "+x.hoja:"")).join(", ");
+   d.append(el("p",archivos),el("p","metricas.json · "+f.metrica+(f.campo?" · "+f.campo:"")));
+  }else{
+   d.append(el("p",f.archivo+(f.hoja?" · "+f.hoja:"")+(f.fila?" · fila "+f.fila:"")+(f.parrafo?" · párr. "+f.parrafo:"")+(f.id_registro?" · "+f.id_registro:"")));
+  }
+ }
+ return d;
+}
+const ref = (m,campo) => detalle([{metrica:m.id,campo}]);
+function parrafoConFuente(t){
+ const p=el("div",null,"prose");p.append(el("p",t.texto));
+ if(t.referencias.length) p.append(detalle(t.referencias));
+ return p;
+}
+function tabla(titulos,filas,etiqueta){
+ if(!filas.length) return vacio();
+ const div=el("div",null,"table"), t=el("table");
+ t.setAttribute("aria-label",etiqueta);
+ const tr=el("tr");
+ for(const nombre of titulos){const th=el("th",nombre);th.scope="col";tr.append(th);}
+ const head=el("thead"), b=el("tbody");head.append(tr);
+ for(const fila of filas){
+  const row=el("tr");
+  for(const [j,celda] of fila.entries()){
+   const td=el("td",null,j>0 && typeof celda==="string" && /^(?:−?Bs |\d)/.test(celda)?"num":"");
+   td.append(celda ?? noDato);row.append(td);
+  }
+  b.append(row);
+ }
+ t.append(head,b);div.append(t);return div;
+}
+function barras(filas,etiqueta){
+ const validas=filas.filter(m=>tiene(m.ventas_bs));
+ if(!validas.length) return vacio();
+ const cont=el("div",null,"bars");cont.setAttribute("aria-label",etiqueta);
+ const max=Math.max(...validas.map(m=>Math.abs(Number(m.ventas_bs))),1);
+ for(const m of validas){
+  const row=el("div",null,"bar-row"), track=el("div",null,"bar-track"), fill=el("div",null,"bar-fill");
+  fill.style.width=(Math.abs(Number(m.ventas_bs))/max*100)+"%";
+  track.setAttribute("aria-hidden","true");track.append(fill);
+  row.append(el("span",m.nombre),track,el("strong",dinero(m.ventas_bs)));cont.append(row);
+ }
+ return cont;
+}
+function menor(filas){
+ const validas=filas.filter(m=>tiene(m.ventas_bs));
+ if(!validas.length) return noDato;
+ const min=Math.min(...validas.map(m=>Number(m.ventas_bs)));
+ return "Menor venta observada · "+validas.filter(m=>Number(m.ventas_bs)===min).map(m=>m.nombre).join(", ")+" · "+dinero(min);
+}
+function linea(){
+ const c=$("linea"), ancho=c.clientWidth, alto=c.clientHeight;
+ if(!ancho || !alto)return;
+ const dpr=window.devicePixelRatio || 1;c.width=ancho*dpr;c.height=alto*dpr;
+ const ctx=c.getContext("2d");ctx.scale(dpr,dpr);
+ const valores=datos.semanas.map(s=>tiene(s.ventas_bs)?Number(s.ventas_bs):null);
+ if(!valores.some(tiene)){ctx.fillText(noDato,15,25);return;}
+ const min=Math.min(0,...valores.filter(tiene)), max=Math.max(1,...valores.filter(tiene))*1.08;
+ const top=18,left=Math.min(65,ancho*.22),right=12,bottom=alto-35;
+ const y=v=>bottom-(v-min)/(max-min)*(bottom-top);
+ const x=i=>left+(valores.length===1?.5:i/(valores.length-1))*(ancho-left-right);
+ ctx.font="11px Segoe UI, sans-serif";ctx.textBaseline="middle";
+ for(let i=0;i<=4;i++){
+  const v=min+(max-min)*i/4, at=y(v);
+  ctx.strokeStyle="#dbe4ed";ctx.beginPath();ctx.moveTo(left,at);ctx.lineTo(ancho-right,at);ctx.stroke();
+  ctx.fillStyle="#52627a";ctx.textAlign="right";ctx.fillText(entero.format(v),left-7,at);
+ }
+ ctx.textAlign="center";ctx.lineWidth=3;ctx.strokeStyle="#087c76";ctx.beginPath();
+ let anterior=false;
+ valores.forEach((v,i)=>{
+  if(!tiene(v)){anterior=false;return;}
+  if(anterior)ctx.lineTo(x(i),y(v));else ctx.moveTo(x(i),y(v));anterior=true;
+ });ctx.stroke();
+ valores.forEach((v,i)=>{
+  if(tiene(v)){ctx.fillStyle="#087c76";ctx.beginPath();ctx.arc(x(i),y(v),4.2,0,Math.PI*2);ctx.fill();}
+  ctx.fillStyle="#52627a";ctx.fillText(datos.semanas[i].filtros.semana_iso.split("-").pop(),Math.min(ancho-14,Math.max(14,x(i))),bottom+16);
+ });
+}
+function montarseFiltros(){
+ for(const [id,items] of [["semana",datos.semanas.map(m=>m.filtros.semana_iso)],["ciudad",[...new Set(datos.segmentos.concat(datos.inventario).map(m=>m.filtros.ciudad))].sort()],["canal",[...new Set(datos.segmentos.map(m=>m.filtros.canal))].sort()]]){
+  const s=$(id), base=el("option",id==="canal"?"Todos":"Todas");base.value="";s.append(base);
+  for(const value of items){const o=el("option",value);o.value=value;s.append(o);}
+  s.addEventListener("change",actualizar);
+ }
+ $("reiniciar").addEventListener("click",()=>{
+  for(const id of ["semana","ciudad","canal"]) $(id).value="";
+  actualizar();
+ });
+ actualizar();
+}
+function actualizar(){
+ const semana=$("semana").value, ciudad=$("ciudad").value, canal=$("canal").value;
+ set("filtros-activos","Semana → tabla semanal. Ciudad y canal → cruces. Ciudad → inventario. Los indicadores de ventana completa conservan su alcance.");
+ const semanas=datos.semanas.filter(m=>!semana || semana===m.filtros.semana_iso);
+ $("semanas-tabla").replaceChildren(el("p",semana?"Tabla · "+semana:"Tabla · todas las semanas","scope"),
+  tabla(["Semana / fechas", "Ventas", "Base anterior", "Cambio", "Variación", "Cobertura", "Origen"],semanas.map(m=>[
+   m.filtros.semana_iso+" · "+fechaRango(m.filtros.desde,m.filtros.hasta),dinero(m.ventas_bs),
+   tiene(m.base_bs)?dinero(m.base_bs):"Sin base",tiene(m.variacion_absoluta_bs)?dinero(m.variacion_absoluta_bs):"No calculable",
+   pct(m.variacion_porcentual),cobertura(m.cobertura),detalle([{metrica:m.id},...(m.base_id?[{metrica:m.base_id}]:[])])
+  ]),"Ventas semanales"));
+ const segmentos=datos.segmentos.filter(m=>(!ciudad||ciudad===m.filtros.ciudad)&&(!canal||canal===m.filtros.canal))
+  .map(m=>({...m,nombre:m.filtros.ciudad+" · "+m.filtros.canal}));
+ set("alcance-segmentos",(ciudad||"Todas las ciudades")+" / "+(canal||"Todos los canales")+" · ventana completa");
+ $("segmentos-grafico").replaceChildren(barras(segmentos,"Comparación de ventas por ciudad y canal"));
+ set("segmentos-min",segmentos.some(m=>tiene(m.ventas_bs))?menor(segmentos):"");
+ $("segmentos-tabla").replaceChildren(tabla(["Segmento","Ventas","Claves","Origen"],segmentos.map(m=>[m.nombre,dinero(m.ventas_bs),cobertura(m.cobertura),ref(m)]),"Cruces de ciudad y canal"));
+ set("alcance-stock",(ciudad||"Todas las ciudades")+" · ventana completa");
+ const stock=datos.inventario.filter(m=>!ciudad||ciudad===m.filtros.ciudad);
+ $("stock").replaceChildren(tabla(["Ciudad","Categoría","Cierres en cero","Observados / esperados","Faltan","Alerta","Origen"],stock.map(m=>[
+  m.filtros.ciudad,m.filtros.categoria,tiene(m.dias_stock_cero)?entero.format(m.dias_stock_cero):noDato,
+  cobertura(m.cobertura),entero.format(m.cobertura.faltantes),
+  m.dias_stock_cero>0 ? "Stock cero observado"+(m.fechas_stock_cero.length?" · "+m.fechas_stock_cero.map(fecha).join(", "):"") :
+   m.cobertura.faltantes>0 ? "Cobertura incompleta" : tiene(m.dias_stock_cero)?"Sin ceros observados":noDato,
+  ref(m)
+ ]),"Inventario por ciudad y categoría"));
+}
+function contenido(){
+ set("marca",datos.empresa);set("estado","Informe "+datos.estado);
+ const mes = new Intl.DateTimeFormat("es-BO",{month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(datos.periodo.mes+"-01T00:00:00Z"));
+ set("mes",mes.charAt(0).toUpperCase()+mes.slice(1));set("ventana",fechaRango(datos.periodo.desde,datos.periodo.hasta));
+ set("conclusion",datos.resumen.conclusion.texto);
+ const total=datos.resumen.total, opinion=datos.clientes;
+ const kpis=[
+  ["Ventas depuradas",dinero(total.ventas_bs),"Ventana completa",ref(total,"ventas_bs")],
+  ["Variación de ventas",pct(datos.resumen.variacion),"Comparación semanal del informe",detalle(datos.resumen.variacion_refs),Number(datos.resumen.variacion)<0?"negative":"positive"],
+  ["Calificación promedio",tiene(opinion.promedio)?formato.format(opinion.promedio)+" / 5":noDato,entero.format(opinion.denominador)+" reseñas válidas",ref(opinion,"promedio")],
+  ["Cobertura de ventas",cobertura(total.cobertura),entero.format(total.cobertura.faltantes)+" claves faltantes",ref(total,"cobertura")],
+ ];
+ for(const [titulo,valor,etiqueta,fuente,clase] of kpis){
+  const card=el("article",null,"card");card.append(el("span",titulo),el("strong",valor,"value "+(clase||"")),el("small",etiqueta),fuente);$("kpis").append(card);
+ }
+ $("origen-resumen").append(el("strong","Conclusión del informe"),detalle(datos.resumen.conclusion.referencias),
+  el("small","Las tarjetas, la conclusión y los hallazgos conservan el alcance del informe al aplicar filtros."));
+ for(const [k,t] of [["ciudad","Por ciudad"],["canal","Por canal"]]){
+  const g=datos.grupos[k];
+  $("grupos").append(el("h4",t),barras(g,t),el("p",menor(g),"muted"),
+   tabla(["Grupo","Ventas","Claves","Origen"],g.map(x=>[x.nombre,dinero(x.ventas_bs),cobertura(x.cobertura),detalle(x.ids.map(metrica=>({metrica})))]),t));
+ }
+ const cats=datos.categorias.map(m=>({...m,nombre:m.filtros.categoria}));
+ $("categorias-grafico").append(barras(cats,"Ventas por categoría"));
+ set("categorias-min",menor(cats));
+ $("categorias-tabla").append(tabla(["Categoría","Ventas","Claves","Origen"],cats.map(m=>[m.nombre,dinero(m.ventas_bs),cobertura(m.cobertura),ref(m)]),"Ventas por categoría"));
+ $("calificaciones").append(el("h3","Calificaciones válidas"),
+  el("p",kpis[2][1]+" · "+entero.format(opinion.denominador)+" reseñas válidas"),
+  el("p","Universo esperado de reseñas desconocido.","muted"),ref(opinion));
+ $("reclamos").append(el("h3","Reclamos documentados"));
+ const reseñas=datos.hallazgos.filter(h=>h.referencias.some(f=>f.id_registro));
+ for(const h of reseñas) $("reclamos").append(parrafoConFuente(h.texto),detalle(h.referencias));
+ if(!reseñas.length) $("reclamos").append(vacio());
+ $("reclamos").append(el("p","Los relatos citados describen experiencias documentadas. La frecuencia general de reclamos requiere un recuento validado.","notice"));
+ $("campanas").append(tabla(["Campaña y alcance","Ventas en alcance","Etiquetadas","Presupuesto declarado","Ventas / presupuesto","Claves","Atribución","Origen"],datos.campanas.map(m=>[
+  m.filtros.campana+" · "+m.filtros.ciudad+" / "+m.filtros.canal+" · "+fechaRango(m.filtros.inicio_observado,m.filtros.fin_observado),
+  dinero(m.ventas_en_alcance_bs),dinero(m.ventas_etiquetadas_bs),dinero(m.presupuesto_declarado_bs),tiene(m.relacion)?formato.format(m.relacion)+" ×":"No calculable",
+  cobertura(m.cobertura),m.atribucion.replaceAll("_"," "),ref(m)
+ ]),"Resultados observados por campaña"));
+ for(const h of datos.hallazgos){
+  const card=el("article",null,"panel");card.append(el("span",h.clasificacion==="hecho"?"Hecho":"Hipótesis","pill"),parrafoConFuente(h.texto),detalle(h.referencias));$("hallazgos").append(card);
+ }
+ for(const item of datos.recomendaciones){
+  const card=el("article",null,"panel"), dl=el("dl");
+  card.append(el("span","Confianza "+item.confianza,"pill"),el("h3",item.accion.texto));
+  if(item.accion.referencias.length) card.append(detalle(item.accion.referencias));
+  for(const [campo,titulo] of [["evidencia","Evidencia"],["impacto_esperado","Impacto esperado"],["proximo_paso","Próximo paso"]]){
+   const dd=el("dd");dd.append(el("div",item[campo].texto));
+   if(item[campo].referencias.length)dd.append(detalle(item[campo].referencias));
+   dl.append(el("dt",titulo),dd);
+  }
+  card.append(dl,detalle(item.referencias));$("recomendaciones").append(card);
+ }
+ const c=datos.conciliacion, lista=el("ul",null,"quality-list");
+ $("calidad-datos").append(el("h3","Conciliación y alertas"),lista);
+ const copias=c.conteos.copia_exacta||0;
+ lista.append(el("li","Copias exactas de ventas · "+entero.format(copias)+" · importe excluido "+dinero(c.importes.copias_exactas||"0")+". Fuente: exclusiones.csv, motivo copia_exacta."));
+ for(const a of datos.alertas){
+  if(a.tipo==="copia_exacta")continue;
+  const t= a.tipo==="cobertura_incompleta" ? a.rol+" · "+entero.format(a.faltantes)+" claves faltantes" :
+   a.tipo==="posible_prompt_injection" ? "Posible instrucción incrustada · "+a.archivo+" · fila "+a.fila+" · patrón "+a.patron :
+   a.tipo==="posible_duplicado_resena_id_distinto" ? "Posible duplicidad de reseña · "+a.registros.map(x=>x.id+" (fila "+x.fila+")").join(", ") :
+   a.tipo.replaceAll("_"," ")+" · "+(a.rol||"consultar el registro de validación");
+  lista.append(el("li",t+". Fuente: validacion.json."));
+ }
+ $("calidad-datos").append(ref(c,"importes"));
+ $("limites").append(el("h3","Discrepancias y límites"));
+ for(const h of reseñas) $("limites").append(parrafoConFuente(h.texto),detalle(h.referencias));
+ for(const a of datos.alertas_informe.concat(datos.limitaciones)) $("limites").append(parrafoConFuente(a));
+ set("verificacion-texto","Informe técnicamente "+datos.estado+" · Aprobación humana "+datos.aprobacion+". Fuentes: informe_mensual.json, verificacion.json y dictamen_verificador.json.");
+ set("ejecucion",datos.ejecucion);
+ for(const [id,f] of Object.entries(datos.fuentes)) $("catalogo").append(el("p",id+" · "+f.map(x=>x.archivo+(x.hoja?" / "+x.hoja:"")).join(", ")));
+}
+contenido();montarseFiltros();linea();
+new ResizeObserver(linea).observe($("linea"));
+for(const a of document.querySelectorAll("nav a")) a.addEventListener("click",()=>{
+ for(const link of document.querySelectorAll("nav a"))link.removeAttribute("aria-current");
+ a.setAttribute("aria-current","location");
+});
+</script>
+</body>
+</html>
